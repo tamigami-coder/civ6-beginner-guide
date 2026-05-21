@@ -59,9 +59,9 @@
       position: absolute;
       inset: 0;
       background:
-        url('https://images.crazygames.com/civilization-vi-play-now/20250211115152/civilization-vi-play-now-cover?auto=format,compress&q=75&cs=strip') center/cover no-repeat;
-      opacity: 0.12;
-      filter: sepia(50%);
+        url('images/hero_bg.jpg') center/cover no-repeat;
+      opacity: 0.18;
+      filter: sepia(30%);
     }
 
     header::after {
@@ -816,6 +816,117 @@
 
     p { margin-bottom: 12px; color: var(--text-secondary); }
 
+    /* ===== SCREENSHOT GALLERY ===== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16/9;
+      cursor: pointer;
+      background: #111;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.8) brightness(0.85);
+      transition: all 0.3s;
+    }
+
+    .gallery-item:hover img {
+      filter: saturate(1.1) brightness(1);
+      transform: scale(1.03);
+    }
+
+    .gallery-item .gallery-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px 12px 8px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--gold);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover .gallery-label { opacity: 1; }
+
+    /* Featured image banner */
+    .section-banner {
+      width: 100%;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      position: relative;
+      max-height: 280px;
+    }
+
+    .section-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+      filter: saturate(0.85) brightness(0.75);
+    }
+
+    .section-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(13,11,7,0.6) 0%,
+        transparent 60%
+      );
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #lightbox.open { display: flex; }
+
+    #lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border: 1px solid var(--gold-dark);
+      border-radius: 4px;
+      box-shadow: 0 0 60px rgba(200,168,75,0.2);
+    }
+
+    #lightbox-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 28px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      line-height: 1;
+    }
+
+    #lightbox-close:hover { color: var(--gold); }
+
     /* ===== SCROLL ANIMATION ===== */
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(20px); }
@@ -922,11 +1033,11 @@
     <div class="intro-hero">
       <div class="intro-img" style="min-height:200px;">
         <img
-          src="https://upload.wikimedia.org/wikipedia/en/1/1a/Civilization_VI_cover_art.jpg"
-          alt="Civilization VI カバーアート"
-          onerror="this.style.display='none'"
+          src="images/new_player.jpg"
+          alt="Civilization VI 新プレイヤーガイド"
+          onerror="this.src='images/hero_bg.jpg'"
         >
-        <div class="intro-img-caption">Civilization VI — 2016年発売</div>
+        <div class="intro-img-caption">Civilization VI — 2016年発売 / 2K Games</div>
       </div>
       <div class="intro-text">
         <div class="callout">
@@ -954,6 +1065,35 @@
     <div class="hex-row">
       <div class="hex"></div><div class="hex big"></div><div class="hex"></div><div class="hex big"></div><div class="hex"></div>
     </div>
+
+    <!-- Screenshot Gallery -->
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin:32px 0 16px; font-size:15px; letter-spacing:2px; text-align:center;">— GAME SCREENSHOTS —</h3>
+    <div class="gallery">
+      <div class="gallery-item" onclick="openLightbox('images/ss1.jpg')">
+        <img src="images/ss1.jpg" alt="Civ6 ゲーム画面1" loading="lazy">
+        <div class="gallery-label">WORLD MAP VIEW</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/ss2.jpg')">
+        <img src="images/ss2.jpg" alt="Civ6 ゲーム画面2" loading="lazy">
+        <div class="gallery-label">CITY DEVELOPMENT</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/ss3.jpg')">
+        <img src="images/ss3.jpg" alt="Civ6 ゲーム画面3" loading="lazy">
+        <div class="gallery-label">EXPLORATION</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/ss4.jpg')">
+        <img src="images/ss4.jpg" alt="Civ6 ゲーム画面4" loading="lazy">
+        <div class="gallery-label">DIPLOMACY</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/ss5.jpg')">
+        <img src="images/ss5.jpg" alt="Civ6 ゲーム画面5" loading="lazy">
+        <div class="gallery-label">COMBAT</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/ss6.jpg')">
+        <img src="images/ss6.jpg" alt="Civ6 ゲーム画面6" loading="lazy">
+        <div class="gallery-label">CIVILIZATION</div>
+      </div>
+    </div>
   </section>
 
   <!-- ===== 1. GAME SETUP ===== -->
@@ -963,6 +1103,11 @@
       <span class="section-icon">⚙️</span>
       <h2 class="section-title">ゲームの始め方・設定</h2>
       <div class="section-line"></div>
+    </div>
+
+    <div class="section-banner" style="max-height:220px;">
+      <img src="images/event_screen.jpg" alt="Civ6 ゲーム画面">
+      <div class="section-banner-overlay"></div>
     </div>
 
     <div class="steps">
@@ -1141,6 +1286,11 @@
       <div class="section-line"></div>
     </div>
 
+    <div class="section-banner" style="max-height:200px;">
+      <img src="images/ss7.jpg" alt="Civ6 勝利画面" style="object-position: center 40%;">
+      <div class="section-banner-overlay"></div>
+    </div>
+
     <p>Civ6には<strong>6種類の勝利方法</strong>があります。どれを目指すかを早めに決めて、それに合わせた行動をとることが重要です。</p>
 
     <div class="cards">
@@ -1199,6 +1349,11 @@
       <span class="section-icon">🌅</span>
       <h2 class="section-title">序盤の進め方（1〜50ターン）</h2>
       <div class="section-line"></div>
+    </div>
+
+    <div class="section-banner" style="max-height:200px;">
+      <img src="images/ss8.jpg" alt="Civ6 序盤画面" style="object-position: center 20%;">
+      <div class="section-banner-overlay"></div>
     </div>
 
     <p>序盤の行動が後のゲームを大きく左右します。以下の<strong>基本的な優先順位</strong>を参考にしてください。</p>
@@ -1335,6 +1490,11 @@
       <div class="section-line"></div>
     </div>
 
+    <div class="section-banner" style="max-height:200px;">
+      <img src="images/ss4.jpg" alt="Civ6 都市区画" style="object-position: center 50%;">
+      <div class="section-banner-overlay"></div>
+    </div>
+
     <p>Civ6最大の特徴が<strong>「区画（District）」システム</strong>です。専門施設を都市の外に物理的に建設することで、その機能を強化できます。区画は<strong>地形のボーナス</strong>（隣接している地形）によって出力が変わります。</p>
 
     <div class="tip-box">
@@ -1422,6 +1582,11 @@
       <div class="section-line"></div>
     </div>
 
+    <div class="section-banner" style="max-height:200px;">
+      <img src="images/ss5.jpg" alt="Civ6 戦闘シーン" style="object-position: center 40%;">
+      <div class="section-banner-overlay"></div>
+    </div>
+
     <div class="cards">
       <div class="card">
         <div class="card-icon">🚶</div>
@@ -1507,6 +1672,16 @@
       <span class="section-icon">👑</span>
       <h2 class="section-title">初心者おすすめの文明</h2>
       <div class="section-line"></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-bottom:24px; border:1px solid var(--border); border-radius:4px; overflow:hidden; max-height:240px;">
+      <div style="position:relative; overflow:hidden;">
+        <img src="images/ss6.jpg" alt="Civ6 文明" style="width:100%; height:100%; object-fit:cover; object-position:center 30%; filter:saturate(0.8) brightness(0.75);">
+        <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(13,11,7,0.5) 0%, transparent 100%);"></div>
+      </div>
+      <div style="position:relative; overflow:hidden;">
+        <img src="images/caesar.jpg" alt="Civ6 指導者 Caesar" style="width:100%; height:100%; object-fit:cover; object-position:center top; filter:saturate(0.85) brightness(0.8);">
+      </div>
     </div>
 
     <p>Civ6には多くの文明がありますが、最初は<strong>シンプルな能力の文明</strong>を選ぶことをおすすめします。</p>
@@ -1832,10 +2007,31 @@
 <!-- Scroll to top -->
 <a href="#" id="scrollTop">↑</a>
 
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()">
+  <span id="lightbox-close" onclick="closeLightbox()">✕</span>
+  <img id="lightbox-img" src="" alt="Civ6 スクリーンショット">
+</div>
+
 <script>
   const btn = document.getElementById('scrollTop');
   window.addEventListener('scroll', () => {
     btn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
   });
 </script>
 
