@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civilization VI 完全初心者ガイド</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c8a84b;
+      --gold-light: #e8c86a;
+      --gold-dark: #9a7a2a;
+      --bg-dark: #0d0b07;
+      --bg-panel: #1a1510;
+      --bg-card: #211c14;
+      --bg-card-hover: #2a2318;
+      --text-primary: #e8d9b0;
+      --text-secondary: #a89060;
+      --text-dim: #6a5a3a;
+      --red: #c44;
+      --green: #4a8;
+      --blue: #48c;
+      --purple: #a4c;
+      --teal: #4ac;
+      --orange: #c84;
+      --border: rgba(200, 168, 75, 0.3);
+      --border-bright: rgba(200, 168, 75, 0.7);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(200,168,75,0.03) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(100,60,20,0.05) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'%3E%3Cpath d='M30 0 L60 17.3 L60 34.6 L30 52 L0 34.6 L0 17.3Z' fill='none' stroke='rgba(200,168,75,0.04)' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: auto, auto, 60px 52px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 80px 20px 60px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #1a1205 0%, var(--bg-dark) 100%);
+      border-bottom: 2px solid var(--gold-dark);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        url('https://images.crazygames.com/civilization-vi-play-now/20250211115152/civilization-vi-play-now-cover?auto=format,compress&q=75&cs=strip') center/cover no-repeat;
+      opacity: 0.12;
+      filter: sepia(50%);
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .header-badge {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      border: 1px solid var(--gold-dark);
+      padding: 6px 20px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .header-badge::before, .header-badge::after {
+      content: '◆';
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 8px;
+    }
+    .header-badge::before { left: -14px; }
+    .header-badge::after { right: -14px; }
+
+    h1.title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(32px, 6vw, 68px);
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      text-shadow: 0 0 40px rgba(200,168,75,0.5), 0 2px 4px rgba(0,0,0,0.8);
+      position: relative;
+      line-height: 1.1;
+    }
+
+    h1.title span {
+      display: block;
+      font-size: clamp(14px, 2.5vw, 22px);
+      letter-spacing: 6px;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-top: 12px;
+    }
+
+    .header-deco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 30px;
+      color: var(--gold-dark);
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-family: 'Cinzel', serif;
+    }
+
+    .header-deco::before, .header-deco::after {
+      content: '';
+      flex: 1;
+      max-width: 200px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark));
+    }
+    .header-deco::after {
+      background: linear-gradient(90deg, var(--gold-dark), transparent);
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 11, 7, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 8px 0;
+    }
+
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    nav a {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+      border-color: var(--border);
+      background: rgba(200,168,75,0.05);
+    }
+
+    .nav-sep { color: var(--text-dim); font-size: 10px; }
+
+    /* ===== MAIN ===== */
+    main { max-width: 1100px; margin: 0 auto; padding: 40px 20px 80px; }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      margin-top: 60px;
+    }
+
+    .section-num {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      color: var(--gold-dark);
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px rgba(200,168,75,0.3);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-dark), transparent);
+    }
+
+    .section-icon {
+      font-size: 24px;
+      filter: drop-shadow(0 0 8px rgba(200,168,75,0.5));
+    }
+
+    /* ===== INTRO BLOCK ===== */
+    .intro-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 700px) {
+      .intro-hero { grid-template-columns: 1fr; }
+    }
+
+    .intro-img {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      position: relative;
+    }
+
+    .intro-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.85) brightness(0.9);
+      transition: filter 0.3s;
+    }
+
+    .intro-img:hover img { filter: saturate(1) brightness(1); }
+
+    .intro-img-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 8px 12px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+    }
+
+    .intro-text {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .callout {
+      background: linear-gradient(135deg, rgba(200,168,75,0.08), rgba(200,168,75,0.03));
+      border-left: 3px solid var(--gold);
+      border-radius: 0 4px 4px 0;
+      padding: 16px 20px;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .callout strong { color: var(--gold-light); }
+
+    /* ===== CARDS ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 20px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .card:hover { background: var(--bg-card-hover); border-color: var(--border-bright); }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon { font-size: 28px; margin-bottom: 10px; }
+
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      border-radius: 2px;
+      margin-top: 10px;
+    }
+
+    .tag-science { background: rgba(70,130,200,0.2); color: #7ac; border: 1px solid rgba(70,130,200,0.4); }
+    .tag-culture { background: rgba(160,70,200,0.2); color: #c8a; border: 1px solid rgba(160,70,200,0.4); }
+    .tag-religion { background: rgba(200,160,70,0.2); color: #db8; border: 1px solid rgba(200,160,70,0.4); }
+    .tag-domination { background: rgba(200,60,60,0.2); color: #e88; border: 1px solid rgba(200,60,60,0.4); }
+    .tag-score { background: rgba(70,180,120,0.2); color: #6c9; border: 1px solid rgba(70,180,120,0.4); }
+    .tag-diplo { background: rgba(70,200,200,0.2); color: #7dd; border: 1px solid rgba(70,200,200,0.4); }
+
+    /* ===== STEPS ===== */
+    .steps { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 20px;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+
+    .step:hover { border-color: var(--gold-dark); }
+
+    .step-num {
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--gold-dark);
+      min-width: 48px;
+      line-height: 1;
+      opacity: 0.6;
+    }
+
+    .step-content h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .step-content p { font-size: 14px; color: var(--text-secondary); }
+
+    /* ===== RESOURCES TABLE ===== */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .resource-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .resource-emoji { font-size: 22px; min-width: 30px; text-align: center; }
+
+    .resource-name {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+      letter-spacing: 1px;
+    }
+
+    .resource-desc { font-size: 12px; color: var(--text-secondary); }
+
+    /* ===== PRIORITY LIST ===== */
+    .priority-list { margin-bottom: 32px; }
+
+    .priority-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(200,168,75,0.1);
+      transition: background 0.2s;
+    }
+
+    .priority-item:hover { background: rgba(200,168,75,0.04); }
+
+    .priority-order {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      color: var(--gold-dark);
+      min-width: 28px;
+      padding-top: 2px;
+    }
+
+    .priority-name {
+      font-weight: 500;
+      color: var(--gold-light);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .priority-reason { font-size: 13px; color: var(--text-secondary); }
+
+    .priority-arrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .priority-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(200,168,75,0.08);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .priority-chip .arrow { color: var(--gold-dark); }
+
+    /* ===== KEYBOARD ===== */
+    .kb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .kb-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px;
+    }
+
+    .kb-section h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(200,168,75,0.06);
+    }
+
+    .kb-row:last-child { border-bottom: none; }
+
+    .kb-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      background: #2a2318;
+      border: 1px solid var(--gold-dark);
+      border-bottom: 3px solid var(--gold-dark);
+      border-radius: 4px;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      color: var(--gold-light);
+      padding: 0 6px;
+    }
+
+    .kb-desc { font-size: 12px; color: var(--text-secondary); flex: 1; margin-left: 10px; }
+
+    /* ===== TIP BOX ===== */
+    .tip-box {
+      display: flex;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(70,180,120,0.08), rgba(70,180,120,0.03));
+      border: 1px solid rgba(70,180,120,0.3);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .tip-icon { font-size: 20px; min-width: 24px; }
+
+    .tip-content { font-size: 14px; color: var(--text-secondary); }
+    .tip-content strong { color: #6c9; }
+
+    .warn-box {
+      display: flex;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(200,140,60,0.08), rgba(200,140,60,0.03));
+      border: 1px solid rgba(200,140,60,0.3);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .warn-content { font-size: 14px; color: var(--text-secondary); }
+    .warn-content strong { color: #db8; }
+
+    /* ===== CIVILIZATION PICKS ===== */
+    .civ-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .civ-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px;
+      text-align: center;
+      transition: all 0.2s;
+      cursor: default;
+    }
+
+    .civ-card:hover {
+      border-color: var(--gold-dark);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .civ-flag { font-size: 36px; margin-bottom: 10px; }
+
+    .civ-name {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .civ-leader { font-size: 11px; color: var(--text-dim); margin-bottom: 8px; letter-spacing: 1px; }
+
+    .civ-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+    .civ-diff {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      margin-top: 8px;
+    }
+
+    .diff-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold-dark);
+    }
+
+    .diff-dot.active { background: var(--gold); }
+
+    /* ===== COMPARISON TABLE ===== */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+      font-size: 13px;
+    }
+
+    .compare-table th {
+      background: rgba(200,168,75,0.1);
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 2px solid var(--gold-dark);
+    }
+
+    .compare-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(200,168,75,0.08);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .compare-table tr:hover td { background: rgba(200,168,75,0.03); }
+
+    .compare-table .em { color: var(--gold-light); font-weight: 500; }
+
+    /* ===== TIMELINE ===== */
+    .timeline { margin-bottom: 32px; }
+
+    .tl-item {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 0;
+    }
+
+    .tl-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 60px;
+    }
+
+    .tl-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--gold-dark);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 8px rgba(200,168,75,0.4);
+      flex-shrink: 0;
+    }
+
+    .tl-line {
+      flex: 1;
+      width: 1px;
+      background: linear-gradient(180deg, var(--gold-dark), transparent);
+      margin-top: 4px;
+    }
+
+    .tl-label {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      color: var(--gold-dark);
+      letter-spacing: 1px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .tl-content {
+      padding-bottom: 28px;
+      flex: 1;
+    }
+
+    .tl-phase {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .tl-body { font-size: 13px; color: var(--text-secondary); }
+
+    /* ===== DISTRICT INFO ===== */
+    .district-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .district-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .district-icon { font-size: 24px; min-width: 32px; }
+
+    .district-name {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .district-desc { font-size: 12px; color: var(--text-secondary); }
+
+    /* ===== DIFFICULTY TABLE ===== */
+    .diff-list { margin-bottom: 32px; }
+
+    .diff-row {
+      display: flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(200,168,75,0.08);
+      gap: 16px;
+    }
+
+    .diff-name {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      color: var(--gold-light);
+      min-width: 120px;
+    }
+
+    .diff-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .diff-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    }
+
+    .diff-desc { font-size: 12px; color: var(--text-secondary); min-width: 120px; }
+
+    /* ===== FAQ ===== */
+    .faq-list { margin-bottom: 32px; }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(200,168,75,0.1);
+    }
+
+    .faq-q {
+      padding: 16px 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-size: 15px;
+      user-select: none;
+    }
+
+    .faq-q::before {
+      content: '◆';
+      font-size: 8px;
+      color: var(--gold-dark);
+      flex-shrink: 0;
+    }
+
+    .faq-a {
+      padding: 0 0 16px 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+
+    .footer-title {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      color: var(--gold-dark);
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .footer-text { font-size: 12px; color: var(--text-dim); line-height: 1.8; }
+
+    .footer-links { margin-top: 16px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 40px 0;
+    }
+
+    /* ===== HIGHLIGHT ===== */
+    .hl-gold { color: var(--gold-light); }
+    .hl-blue { color: #7ac; }
+    .hl-green { color: #6c9; }
+    .hl-red { color: #e88; }
+    .hl-purple { color: #c8a; }
+
+    p { margin-bottom: 12px; color: var(--text-secondary); }
+
+    /* ===== SCROLL ANIMATION ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header { animation: fadeInUp 0.5s ease both; }
+
+    /* ===== HEX DECORATION ===== */
+    .hex-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 30px 0;
+      opacity: 0.3;
+    }
+
+    .hex {
+      width: 20px; height: 23px;
+      background: var(--gold-dark);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+
+    .hex.big { width: 30px; height: 34px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+      .kb-grid { grid-template-columns: 1fr; }
+      .civ-cards { grid-template-columns: repeat(2, 1fr); }
+      .resource-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ===== SCROLL TO TOP ===== */
+    #scrollTop {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      width: 44px; height: 44px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dark);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 18px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 200;
+      text-decoration: none;
+    }
+
+    #scrollTop.visible { opacity: 1; }
+    #scrollTop:hover { background: var(--bg-card-hover); }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-badge">Complete Beginner's Guide</div>
+  <h1 class="title">
+    CIVILIZATION VI
+    <span>完全初心者ガイド — あなたの文明を築け</span>
+  </h1>
+  <div class="header-deco">◆ &nbsp; GUIDE FOR NEW PLAYERS &nbsp; ◆</div>
+</header>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#what-is">Civ6とは</a>
+    <span class="nav-sep">◆</span>
+    <a href="#start">ゲームの始め方</a>
+    <span class="nav-sep">◆</span>
+    <a href="#resources">リソース</a>
+    <span class="nav-sep">◆</span>
+    <a href="#victory">勝利条件</a>
+    <span class="nav-sep">◆</span>
+    <a href="#early">序盤の進め方</a>
+    <span class="nav-sep">◆</span>
+    <a href="#city">都市と区画</a>
+    <span class="nav-sep">◆</span>
+    <a href="#units">ユニット</a>
+    <span class="nav-sep">◆</span>
+    <a href="#civs">文明選び</a>
+    <span class="nav-sep">◆</span>
+    <a href="#shortcuts">操作まとめ</a>
+    <span class="nav-sep">◆</span>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== 0. INTRO ===== -->
+  <section id="what-is">
+    <div class="section-header">
+      <span class="section-num">I</span>
+      <span class="section-icon">🏛️</span>
+      <h2 class="section-title">Civilization VI とは？</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="intro-hero">
+      <div class="intro-img" style="min-height:200px;">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/1/1a/Civilization_VI_cover_art.jpg"
+          alt="Civilization VI カバーアート"
+          onerror="this.style.display='none'"
+        >
+        <div class="intro-img-caption">Civilization VI — 2016年発売</div>
+      </div>
+      <div class="intro-text">
+        <div class="callout">
+          <strong>Civilization VI（シヴィライゼーション6）</strong>は、Sid Meier氏が生んだ歴史シミュレーションゲームです。あなたは1人の指導者として<strong>紀元前4000年の石器時代</strong>から文明を起こし、現代〜未来まで人類の歴史を追体験します。
+        </div>
+        <p>プレイヤーは都市を建設し、技術を研究し、外交・戦争・宗教・文化などあらゆる手段を使って世界最高の文明を目指します。1ゲームは数時間〜十数時間。毎回異なるマップと展開が生まれる<strong>無限のリプレイ性</strong>が最大の魅力です。</p>
+        <p>ターン制（1ターンずつ行動する）のため、リアルタイムゲームのような反射神経は不要。自分のペースでじっくり考えられます。</p>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div class="tip-content">
+        <strong>初めてCivをやる方へ：</strong> 最初は「何をすればいいかわからない」と感じるのは普通です。このガイドを読みながらゆっくり試してみましょう。ゲームには詳しいヘルプ機能（Fキー / −ボタン）もあります。
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <span class="tip-icon">⚠️</span>
+      <div class="warn-content">
+        <strong>重要：</strong> Civ6は「失敗を繰り返して学ぶゲーム」です。最初の数ゲームは負けても全然OK。むしろ負けながら覚えることが一番の近道です。
+      </div>
+    </div>
+
+    <div class="hex-row">
+      <div class="hex"></div><div class="hex big"></div><div class="hex"></div><div class="hex big"></div><div class="hex"></div>
+    </div>
+  </section>
+
+  <!-- ===== 1. GAME SETUP ===== -->
+  <section id="start">
+    <div class="section-header">
+      <span class="section-num">II</span>
+      <span class="section-icon">⚙️</span>
+      <h2 class="section-title">ゲームの始め方・設定</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div class="step-content">
+          <h3>文明（指導者）を選ぶ</h3>
+          <p>20人以上の指導者の中から1人を選びます。<strong>初心者には「日本（徳川家康）」「ローマ（トラヤヌス）」「エジプト（クレオパトラ）」</strong>などの扱いやすい文明がおすすめです（詳細は「文明選び」セクションで解説）。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div class="step-content">
+          <h3>難易度を「開拓者」か「開拓者+1」に設定</h3>
+          <p>難易度は<strong>「開拓者（SETTLER）」が最も簡単</strong>です。初めてのうちはこれで問題ありません。AIが優しく、こちらのミスをある程度許容してくれます。慣れたら「継承者」→「王子」と上げていきましょう。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div class="step-content">
+          <h3>マップの種類・サイズを選ぶ</h3>
+          <p>初心者は<strong>「パンゲア」（大陸が繋がっているマップ）＋「小」サイズ</strong>が最適。大陸マップは海を渡る手間がなく、プレイ時間も短くなります。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">04</span>
+        <div class="step-content">
+          <h3>ゲームを開始＆最初の都市を建設</h3>
+          <p>ゲーム開始時、あなたは「<strong>開拓者ユニット</strong>」と「<strong>斥候ユニット</strong>」を持っています。開拓者を使って最初の都市（首都）を建設しましょう。<strong>川や資源の近くが良い立地</strong>ですが、迷ったらその場に建ててOKです。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin-bottom:16px; font-size:16px;">難易度ガイド</h3>
+    <div class="diff-list">
+      <div class="diff-row">
+        <span class="diff-name">開拓者</span>
+        <div class="diff-bar"><div class="diff-fill" style="width:10%"></div></div>
+        <span class="diff-desc">最も簡単。AI弱め</span>
+      </div>
+      <div class="diff-row">
+        <span class="diff-name">見習い</span>
+        <div class="diff-bar"><div class="diff-fill" style="width:22%"></div></div>
+        <span class="diff-desc">初心者向け</span>
+      </div>
+      <div class="diff-row">
+        <span class="diff-name">継承者</span>
+        <div class="diff-bar"><div class="diff-fill" style="width:35%"></div></div>
+        <span class="diff-desc">初心者～中級者</span>
+      </div>
+      <div class="diff-row">
+        <span class="diff-name">王子</span>
+        <div class="diff-bar"><div class="diff-fill" style="width:50%"></div></div>
+        <span class="diff-desc">AIと対等（標準）</span>
+      </div>
+      <div class="diff-row">
+        <span class="diff-name">王</span>
+        <div class="diff-bar"><div class="diff-fill" style="width:65%"></div></div>
+        <span class="diff-desc">AI有利。中〜上級</span>
+      </div>
+      <div class="diff-row">
+        <span class="diff-name">皇帝〜神</span>
+        <div class="diff-bar"><div class="diff-fill" style="width:90%"></div></div>
+        <span class="diff-desc">熟練者向け</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">🗺️</span>
+      <div class="tip-content">
+        <strong>首都建設のコツ：</strong> 「開拓者レンズ」を使うと、その場所の評価がわかります。川沿い、平原、丘の近く、資源タイルがある場所が理想的です。ただし、最初はあまり考えすぎずにゲームを始めましょう。
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 2. RESOURCES ===== -->
+  <section id="resources">
+    <div class="section-header">
+      <span class="section-num">III</span>
+      <span class="section-icon">⚡</span>
+      <h2 class="section-title">基本リソース（資源）の種類</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <p>Civ6では複数の「リソース」を管理します。これらを増やすことでゲームを有利に進められます。</p>
+
+    <div class="resource-grid">
+      <div class="resource-item">
+        <span class="resource-emoji">🌾</span>
+        <div>
+          <div class="resource-name">食料 (FOOD)</div>
+          <div class="resource-desc">都市の人口を増やす。人口が多いほど生産力と出力が上がる</div>
+        </div>
+      </div>
+      <div class="resource-item">
+        <span class="resource-emoji">⚙️</span>
+        <div>
+          <div class="resource-name">生産力 (PRODUCTION)</div>
+          <div class="resource-desc">建物やユニットの建設速度。最も重要なリソースの一つ</div>
+        </div>
+      </div>
+      <div class="resource-item">
+        <span class="resource-emoji">💰</span>
+        <div>
+          <div class="resource-name">ゴールド (GOLD)</div>
+          <div class="resource-desc">ユニット維持費・購入・外交に使う。マイナスになると問題が起きる</div>
+        </div>
+      </div>
+      <div class="resource-item">
+        <span class="resource-emoji">🔬</span>
+        <div>
+          <div class="resource-name">科学 (SCIENCE)</div>
+          <div class="resource-desc">技術ツリーの研究速度。科学勝利に必要。高いほど有利</div>
+        </div>
+      </div>
+      <div class="resource-item">
+        <span class="resource-emoji">🎭</span>
+        <div>
+          <div class="resource-name">文化 (CULTURE)</div>
+          <div class="resource-desc">社会制度ツリーの研究速度。政策スロットを解放する</div>
+        </div>
+      </div>
+      <div class="resource-item">
+        <span class="resource-emoji">✝️</span>
+        <div>
+          <div class="resource-name">信仰 (FAITH)</div>
+          <div class="resource-desc">宗教の創設・拡大に使う。宗教勝利や特定の購入に必要</div>
+        </div>
+      </div>
+      <div class="resource-item">
+        <span class="resource-emoji">🌍</span>
+        <div>
+          <div class="resource-name">観光 (TOURISM)</div>
+          <div class="resource-desc">文化勝利の指標。偉人・大作品・世界遺産で獲得</div>
+        </div>
+      </div>
+      <div class="resource-item">
+        <span class="resource-emoji">🕊️</span>
+        <div>
+          <div class="resource-name">外交的好意</div>
+          <div class="resource-desc">国際会議や外交勝利に使用（嵐の訪れDLC）</div>
+        </div>
+      </div>
+      <div class="resource-item">
+        <span class="resource-emoji">😊</span>
+        <div>
+          <div class="resource-name">快適度 (AMENITY)</div>
+          <div class="resource-desc">都市市民の幸福度。不足すると生産力・成長にペナルティ</div>
+        </div>
+      </div>
+      <div class="resource-item">
+        <span class="resource-emoji">🏠</span>
+        <div>
+          <div class="resource-name">住宅 (HOUSING)</div>
+          <div class="resource-desc">都市の人口上限。建物や農場で増やす</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <span class="tip-icon">📌</span>
+      <div class="warn-content">
+        <strong>ゴールドがマイナスになると</strong>ユニットが消滅し始めます。ゴールドの収支は常に確認しましょう。画面上部のゴールドアイコンをクリックすると詳細が確認できます。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. VICTORY ===== -->
+  <section id="victory">
+    <div class="section-header">
+      <span class="section-num">IV</span>
+      <span class="section-icon">🏆</span>
+      <h2 class="section-title">勝利条件 — どうすれば勝てる？</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <p>Civ6には<strong>6種類の勝利方法</strong>があります。どれを目指すかを早めに決めて、それに合わせた行動をとることが重要です。</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">⚔️</div>
+        <h3>制覇勝利</h3>
+        <p>すべての文明の<strong>首都を占領</strong>することで達成。戦争が好きな方、直接的な勝利を目指したい方向け。初心者にも比較的わかりやすい勝利条件。</p>
+        <span class="card-tag tag-domination">DOMINATION</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3>科学勝利</h3>
+        <p>技術を研究して<strong>宇宙開発を完成</strong>させる。月面着陸→火星コロニー建設の順に進める。都市の科学力を高め続けることが重要。</p>
+        <span class="card-tag tag-science">SCIENCE</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>文化勝利</h3>
+        <p>観光力を蓄積し、<strong>他文明より多くの観光客</strong>を集める。世界遺産・大作品・テーマ施設などで観光力を稼ぐ。</p>
+        <span class="card-tag tag-culture">CULTURE</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🕊️</div>
+        <h3>宗教勝利</h3>
+        <p>自分の宗教を<strong>全文明のほとんどの都市に広める</strong>。宗教ユニット（伝道師・使徒）で宗教を布教していく。</p>
+        <span class="card-tag tag-religion">RELIGION</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>外交勝利</h3>
+        <p>国際会議で<strong>外交的好意ポイント</strong>を20点集める（嵐の訪れDLC）。国際連盟で影響力を持ち、国際プロジェクトに貢献する。</p>
+        <span class="card-tag tag-diplo">DIPLOMACY</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>スコア勝利</h3>
+        <p>ターン500（またはゲーム終了時）に<strong>最も高いスコアの文明が勝利</strong>。他の勝利条件が達成されないままゲームが進んだ場合に判定される。</p>
+        <span class="card-tag tag-score">SCORE</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">🎯</span>
+      <div class="tip-content">
+        <strong>初心者おすすめ：制覇勝利！</strong> 「敵の首都を全部奪う」というシンプルなゴールで、達成状況が一目でわかります。戦争をしながら内政を学べるので、まずはこれを目指しましょう。慣れたら他の勝利条件に挑戦してみてください。
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 4. EARLY GAME ===== -->
+  <section id="early">
+    <div class="section-header">
+      <span class="section-num">V</span>
+      <span class="section-icon">🌅</span>
+      <h2 class="section-title">序盤の進め方（1〜50ターン）</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <p>序盤の行動が後のゲームを大きく左右します。以下の<strong>基本的な優先順位</strong>を参考にしてください。</p>
+
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin:24px 0 16px; font-size:15px; letter-spacing:1px;">◆ 生産の優先順位（首都）</h3>
+
+    <div class="priority-list">
+      <div class="priority-item">
+        <span class="priority-order">1st</span>
+        <div>
+          <div class="priority-name">⚔️ 斥候（Scout）</div>
+          <div class="priority-reason">マップを探索して周囲の地形・資源・蛮族の位置を把握する。最重要。1〜2体生産しよう。</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-order">2nd</span>
+        <div>
+          <div class="priority-name">🏛️ モニュメント（Monument）</div>
+          <div class="priority-reason">文化力を増加させ、社会制度の研究を加速。スパルタ訓練など序盤の強力な政策への道を開く。</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-order">3rd</span>
+        <div>
+          <div class="priority-name">🪨 投石兵 / 弓兵（Slinger / Archer）</div>
+          <div class="priority-reason">蛮族から首都を守る。また序盤の戦争にも使える。技術「弓術」研究で弓兵にアップグレード可。</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-order">4th</span>
+        <div>
+          <div class="priority-name">⛏️ 建設者（Builder）</div>
+          <div class="priority-reason">農場・採石場・鉱山などを建設して都市のタイル出力を上げる。周囲の資源を早めに開発しよう。</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-order">5th</span>
+        <div>
+          <div class="priority-name">🏙️ 開拓者（Settler）</div>
+          <div class="priority-reason">第2都市を建設する。斥候で探索した場所から食料・生産力が豊富な立地を選ぶ。生産中は人口増加が一時停止するので、食料に余裕があるタイミングで生産する。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="priority-arrow" style="margin:16px 0 24px; padding: 12px 16px; background:var(--bg-card); border:1px solid var(--border); border-radius:4px;">
+      <span style="font-family:'Cinzel',serif; font-size:12px; color:var(--gold); margin-right:8px;">推奨フロー：</span>
+      <span class="priority-chip">⚔️ 斥候 <span class="arrow">→</span></span>
+      <span class="priority-chip">🏛️ モニュメント <span class="arrow">→</span></span>
+      <span class="priority-chip">🪨 投石兵×2 <span class="arrow">→</span></span>
+      <span class="priority-chip">⛏️ 建設者 <span class="arrow">→</span></span>
+      <span class="priority-chip">🏙️ 開拓者</span>
+    </div>
+
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin:24px 0 16px; font-size:15px; letter-spacing:1px;">◆ 技術・社会制度の優先順位</h3>
+
+    <div class="cards" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));">
+      <div class="card">
+        <div class="card-icon">🔬</div>
+        <h3>序盤の技術（サイエンス）</h3>
+        <p><strong>「農業」→「鉱業」→「弓術」→「灌漑」</strong>の順が基本。周囲の資源に合わせて調整しよう。技術にはブースト条件があり、条件を満たすと研究が50%短縮される。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎭</div>
+        <h3>序盤の社会制度（カルチャー）</h3>
+        <p><strong>「職人技」→「国家政府」</strong>を優先。「職人技」を研究することで政策スロットが増え、「スパルタ訓練」を使えばユニット生産コストが半減する。</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin:24px 0 16px; font-size:15px; letter-spacing:1px;">◆ 序盤のタイムライン</h3>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+          <div class="tl-label">T1〜10</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-phase">開拓・探索フェーズ</div>
+          <div class="tl-body">首都建設→斥候で周辺探索→蛮族の野営地を発見したら排除または回避。川沿いや資源タイルの場所を記憶しておく。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+          <div class="tl-label">T10〜25</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-phase">内政構築フェーズ</div>
+          <div class="tl-body">モニュメント完成→建設者で農場・鉱山建設→都市タイルを手動で管理して食料と生産力を確保。社会制度「職人技」を解放して政策を設定する。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+          <div class="tl-label">T25〜40</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-phase">拡張フェーズ</div>
+          <div class="tl-body">開拓者を生産して第2・第3都市を建設。都市間の距離は<strong>4〜5タイル</strong>が理想（区画の配置スペース確保のため）。新都市に即座にモニュメントを建てる。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot"></div>
+          <div class="tl-line" style="background:transparent;"></div>
+          <div class="tl-label">T40〜</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-phase">方向性確立フェーズ</div>
+          <div class="tl-body">目標の勝利条件に向けて区画建設・技術研究を集中させる。他文明との関係（友好・戦争）を決定する。序盤の拡張が順調なら戦争、内政が安定していれば科学・文化に注力。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">🔑</span>
+      <div class="tip-content">
+        <strong>ブースト（ユーレカ/インスピレーション）を活用しよう：</strong> 技術・社会制度には「ブースト条件」があり、特定の行動をすると研究コストが50%減ります。例：斥候でタイルを探索すると「天文学」がブースト、弓兵を3体作ると「帝国主義」がブーストなど。ブーストを積極的に狙いましょう。
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 5. CITY / DISTRICTS ===== -->
+  <section id="city">
+    <div class="section-header">
+      <span class="section-num">VI</span>
+      <span class="section-icon">🏙️</span>
+      <h2 class="section-title">都市と区画（Districts）の仕組み</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <p>Civ6最大の特徴が<strong>「区画（District）」システム</strong>です。専門施設を都市の外に物理的に建設することで、その機能を強化できます。区画は<strong>地形のボーナス</strong>（隣接している地形）によって出力が変わります。</p>
+
+    <div class="tip-box">
+      <span class="tip-icon">🗺️</span>
+      <div class="tip-content">
+        <strong>区画の基本ルール：</strong> 区画は都市中心から<strong>3タイル以内</strong>に配置。山・川・森・他の区画などに隣接するとボーナスが得られます。都市の人口が一定以上ないと建設できない区画もあります。
+      </div>
+    </div>
+
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin:24px 0 16px; font-size:15px; letter-spacing:1px;">◆ 主な区画と効果</h3>
+
+    <div class="district-grid">
+      <div class="district-item">
+        <span class="district-icon">🏟️</span>
+        <div>
+          <div class="district-name">都市センター</div>
+          <div class="district-desc">すべての都市に最初から存在。市庁舎・古代城壁などを建設可能</div>
+        </div>
+      </div>
+      <div class="district-item">
+        <span class="district-icon">🔬</span>
+        <div>
+          <div class="district-name">学術地区（CAMPUS）</div>
+          <div class="district-desc">科学力を大幅増加。山岳・ジャングル・他の区画に隣接でボーナス。図書館・大学を建設可能</div>
+        </div>
+      </div>
+      <div class="district-item">
+        <span class="district-icon">🎭</span>
+        <div>
+          <div class="district-name">劇場広場（THEATER SQUARE）</div>
+          <div class="district-desc">文化力・観光力増加。偉人や記念碑・遺物を収蔵する建物を建てられる</div>
+        </div>
+      </div>
+      <div class="district-item">
+        <span class="district-icon">⛪</span>
+        <div>
+          <div class="district-name">聖地（HOLY SITE）</div>
+          <div class="district-desc">信仰力を増加。山・森林・自然の不思議に隣接でボーナス。宗教勝利に必須</div>
+        </div>
+      </div>
+      <div class="district-item">
+        <span class="district-icon">🏪</span>
+        <div>
+          <div class="district-name">商業ハブ（COMMERCIAL HUB）</div>
+          <div class="district-desc">ゴールドを増加。川に隣接でボーナス。交易商も確保できる</div>
+        </div>
+      </div>
+      <div class="district-item">
+        <span class="district-icon">⚙️</span>
+        <div>
+          <div class="district-name">工業地帯（INDUSTRIAL ZONE）</div>
+          <div class="district-desc">生産力を大幅増加。鉱山・採石場に隣接でボーナス。製造工場を建設可能</div>
+        </div>
+      </div>
+      <div class="district-item">
+        <span class="district-icon">🏰</span>
+        <div>
+          <div class="district-name">兵営地区（ENCAMPMENT）</div>
+          <div class="district-desc">軍事ユニットをここで生産。経験値付与の建物も建設できる。都市防衛に貢献</div>
+        </div>
+      </div>
+      <div class="district-item">
+        <span class="district-icon">🌲</span>
+        <div>
+          <div class="district-name">自然保護区（PRESERVE）</div>
+          <div class="district-desc">国立公園や自然景観を守る。文化・観光への後半貢献が大きい</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <span class="tip-icon">💡</span>
+      <div class="warn-content">
+        <strong>区画の選び方：</strong> 序盤にすべての区画を建てようとしないこと。目標の勝利条件に合わせて優先度を決めましょう。<span class="hl-blue">科学勝利 → 学術地区</span>、<span class="hl-purple">文化勝利 → 劇場広場</span>、<span class="hl-red">制覇勝利 → 兵営地区</span>が基本です。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. UNITS ===== -->
+  <section id="units">
+    <div class="section-header">
+      <span class="section-num">VII</span>
+      <span class="section-icon">⚔️</span>
+      <h2 class="section-title">ユニット操作と戦闘の基本</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🚶</div>
+        <h3>移動</h3>
+        <p>ユニットをクリック後、行き先のタイルを<strong>右クリック</strong>（またはWASD/方向キー）で移動。移動力（足跡のアイコン）を消費する。1ターンで使い切れる移動力は地形によって異なる。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚔️</div>
+        <h3>攻撃</h3>
+        <p>近接ユニットは敵タイルを<strong>右クリック</strong>で攻撃（反撃を受ける）。遠距離ユニット（弓兵・投石機など）は攻撃アイコンを選んで敵を指定。<strong>反撃を受けない</strong>ので積極的に使おう。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">❤️‍🩹</div>
+        <h3>回復</h3>
+        <p>ユニットが「待機」すると毎ターンHP回復。都市内では回復速度UP。<strong>Hキー</strong>で回復モードに設定できる。HPが少ないユニットは無理に前線に出さないこと。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔗</div>
+        <h3>スタック（合流）</h3>
+        <p>民間ユニット（開拓者・建設者）と軍事ユニットは<strong>同じタイルに重ねられる</strong>。開拓者を蛮族から守る時は護衛の軍事ユニットと一緒に移動させよう。</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin:24px 0 16px; font-size:15px; letter-spacing:1px;">◆ 主なユニットタイプ</h3>
+
+    <table class="compare-table">
+      <tr>
+        <th>ユニット</th>
+        <th>役割</th>
+        <th>ポイント</th>
+      </tr>
+      <tr>
+        <td class="em">斥候 Scout</td>
+        <td>探索・蛮族撃退</td>
+        <td>序盤最重要。マップを素早く探索できる</td>
+      </tr>
+      <tr>
+        <td class="em">投石兵 Slinger</td>
+        <td>遠距離攻撃</td>
+        <td>序盤の蛮族対策。弓兵へのアップグレード前提</td>
+      </tr>
+      <tr>
+        <td class="em">弓兵 Archer</td>
+        <td>遠距離攻撃</td>
+        <td>反撃不要。序盤〜中盤の攻撃の主力</td>
+      </tr>
+      <tr>
+        <td class="em">戦士 Warrior</td>
+        <td>近接攻撃・都市防衛</td>
+        <td>最初から使える。近接なので反撃を受ける</td>
+      </tr>
+      <tr>
+        <td class="em">開拓者 Settler</td>
+        <td>新都市建設</td>
+        <td>使用すると人口が1減少。護衛必須</td>
+      </tr>
+      <tr>
+        <td class="em">建設者 Builder</td>
+        <td>タイル改善（農場など）</td>
+        <td>使用回数制限あり（通常3回）。使い切ったら消える</td>
+      </tr>
+      <tr>
+        <td class="em">攻城塔 Battering Ram</td>
+        <td>都市攻撃補助</td>
+        <td>都市の城壁を無視して攻撃可能。序盤の攻城に便利</td>
+      </tr>
+    </table>
+
+    <div class="tip-box">
+      <span class="tip-icon">⚔️</span>
+      <div class="tip-content">
+        <strong>戦闘の鉄則：</strong> HPが50%を切ったユニットは後退させて回復させよう。経験値を積んだユニットは非常に強力になるので、無駄に死なせないことが大切です。また、遠距離ユニットを多用して反撃ダメージを最小化しましょう。
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 7. CIV PICKS ===== -->
+  <section id="civs">
+    <div class="section-header">
+      <span class="section-num">VIII</span>
+      <span class="section-icon">👑</span>
+      <h2 class="section-title">初心者おすすめの文明</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <p>Civ6には多くの文明がありますが、最初は<strong>シンプルな能力の文明</strong>を選ぶことをおすすめします。</p>
+
+    <div class="civ-cards">
+      <div class="civ-card">
+        <div class="civ-flag">🗾</div>
+        <div class="civ-name">日本</div>
+        <div class="civ-leader">徳川家康</div>
+        <div class="civ-desc">区画が隣接している場合に出力ボーナス。島嶼地形が得意。全体的に均衡が取れた強い文明。</div>
+        <div class="civ-diff">
+          <div class="diff-dot active"></div>
+          <div class="diff-dot active"></div>
+          <div class="diff-dot"></div>
+          <div class="diff-dot"></div>
+          <div class="diff-dot"></div>
+        </div>
+      </div>
+      <div class="civ-card">
+        <div class="civ-flag">🏛️</div>
+        <div class="civ-name">ローマ</div>
+        <div class="civ-leader">トラヤヌス</div>
+        <div class="civ-desc">新都市建設時に無料で建物が手に入る。拡張・内政型で覚えやすく強力。初心者に最適。</div>
+        <div class="civ-diff">
+          <div class="diff-dot active"></div>
+          <div class="diff-dot active"></div>
+          <div class="diff-dot"></div>
+          <div class="diff-dot"></div>
+          <div class="diff-dot"></div>
+        </div>
+      </div>
+      <div class="civ-card">
+        <div class="civ-flag">🐪</div>
+        <div class="civ-name">エジプト</div>
+        <div class="civ-leader">クレオパトラ</div>
+        <div class="civ-desc">世界遺産建設にボーナス。川に隣接した農場が強力。内政・文化両方に向いている。</div>
+        <div class="civ-diff">
+          <div class="diff-dot active"></div>
+          <div class="diff-dot active"></div>
+          <div class="diff-dot"></div>
+          <div class="diff-dot"></div>
+          <div class="diff-dot"></div>
+        </div>
+      </div>
+      <div class="civ-card">
+        <div class="civ-flag">🏺</div>
+        <div class="civ-name">ギリシャ</div>
+        <div class="civ-leader">ペリクレス</div>
+        <div class="civ-desc">都市国家への宗主権で文化ボーナス。外交型で文化勝利を狙いやすい。独自の操作感。</div>
+        <div class="civ-diff">
+          <div class="diff-dot active"></div>
+          <div class="diff-dot active"></div>
+          <div class="diff-dot active"></div>
+          <div class="diff-dot"></div>
+          <div class="diff-dot"></div>
+        </div>
+      </div>
+      <div class="civ-card">
+        <div class="civ-flag">🗡️</div>
+        <div class="civ-name">スキタイ</div>
+        <div class="civ-leader">トミュリス</div>
+        <div class="civ-desc">騎馬ユニット生産時に同じユニットが無料で手に入る。序盤の軍事力が圧倒的で制覇勝利向け。</div>
+        <div class="civ-diff">
+          <div class="diff-dot active"></div>
+          <div class="diff-dot active"></div>
+          <div class="diff-dot"></div>
+          <div class="diff-dot"></div>
+          <div class="diff-dot"></div>
+        </div>
+      </div>
+      <div class="civ-card">
+        <div class="civ-flag">⛵</div>
+        <div class="civ-name">ノルウェー</div>
+        <div class="civ-leader">ハーラル剛勇王</div>
+        <div class="civ-desc">海洋・沿岸探索が得意。ヴァイキング船で序盤から海を渡り奇襲攻撃できる。制覇型。</div>
+        <div class="civ-diff">
+          <div class="diff-dot active"></div>
+          <div class="diff-dot active"></div>
+          <div class="diff-dot active"></div>
+          <div class="diff-dot"></div>
+          <div class="diff-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <span class="tip-icon">⚠️</span>
+      <div class="warn-content">
+        <strong>最初から強い文明を選ぼうとしなくてOK：</strong> ゲームへの慣れが大切です。どの文明でも難易度「開拓者」なら十分勝てます。好きな歴史の文明を選ぶのが一番モチベーションが上がります。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. SHORTCUTS ===== -->
+  <section id="shortcuts">
+    <div class="section-header">
+      <span class="section-num">IX</span>
+      <span class="section-icon">⌨️</span>
+      <h2 class="section-title">操作まとめ — キーボード・マウス</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="kb-grid">
+      <div class="kb-section">
+        <h4>基本操作</h4>
+        <div class="kb-row">
+          <span class="kb-key">Enter</span>
+          <span class="kb-desc">次のターンへ進む（最重要）</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">Esc</span>
+          <span class="kb-desc">選択解除・メニューに戻る</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">Space</span>
+          <span class="kb-desc">ユニットの行動をスキップ</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">F9</span>
+          <span class="kb-desc">セーブ画面を開く</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">P</span>
+          <span class="kb-desc">ポーズ（一時停止）</span>
+        </div>
+      </div>
+
+      <div class="kb-section">
+        <h4>画面・表示</h4>
+        <div class="kb-row">
+          <span class="kb-key">Q</span>
+          <span class="kb-desc">収益表示（タイル出力を確認）</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">Y</span>
+          <span class="kb-desc">グリッド表示の切り替え</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">F5</span>
+          <span class="kb-desc">グリッド表示切り替え</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">F1</span>
+          <span class="kb-desc">フルスクリーン切り替え</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">Home</span>
+          <span class="kb-desc">ゲームメニューを開く</span>
+        </div>
+      </div>
+
+      <div class="kb-section">
+        <h4>ユニット操作</h4>
+        <div class="kb-row">
+          <span class="kb-key">M</span>
+          <span class="kb-desc">移動モード</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">A</span>
+          <span class="kb-desc">攻撃モード</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">H</span>
+          <span class="kb-desc">回復モード（待機して回復）</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">Z</span>
+          <span class="kb-desc">スリープ（次の行動まで待機）</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">B</span>
+          <span class="kb-desc">建設（建設者用）</span>
+        </div>
+      </div>
+
+      <div class="kb-section">
+        <h4>情報画面</h4>
+        <div class="kb-row">
+          <span class="kb-key">T</span>
+          <span class="kb-desc">テクノロジーツリー（技術）</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">C</span>
+          <span class="kb-desc">文化（社会制度）ツリー</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">O</span>
+          <span class="kb-desc">宗教画面</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">W</span>
+          <span class="kb-desc">大作品一覧</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">F3</span>
+          <span class="kb-desc">スパイ活動画面</span>
+        </div>
+      </div>
+
+      <div class="kb-section">
+        <h4>マウス操作</h4>
+        <div class="kb-row">
+          <span class="kb-key" style="font-size:10px;">右クリック</span>
+          <span class="kb-desc">ユニット移動・攻撃</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key" style="font-size:10px;">左クリック</span>
+          <span class="kb-desc">ユニット選択・メニュー確認</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key" style="font-size:10px;">スクロール</span>
+          <span class="kb-desc">マップズームイン/アウト</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key" style="font-size:10px;">中ボタン</span>
+          <span class="kb-desc">マップのパン（掴んで移動）</span>
+        </div>
+      </div>
+
+      <div class="kb-section">
+        <h4>文明情報（数字キー）</h4>
+        <div class="kb-row">
+          <span class="kb-key">1</span>
+          <span class="kb-desc">都市一覧</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">2</span>
+          <span class="kb-desc">ユニット一覧</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">4</span>
+          <span class="kb-desc">外交画面</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">5</span>
+          <span class="kb-desc">ランキング/文明比較</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-key">6</span>
+          <span class="kb-desc">通知一覧</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 9. FAQ ===== -->
+  <section id="faq">
+    <div class="section-header">
+      <span class="section-num">X</span>
+      <span class="section-icon">❓</span>
+      <h2 class="section-title">よくある質問（FAQ）</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">ターン制って何？どうやって進める？</div>
+        <div class="faq-a">全ユニットと都市の行動を決めたら、Enterキーで「次のターン」に進みます。1ターン＝一定の時間が経過します（古代では数十年、現代では数年）。急がずに自分のペースで考えて進めましょう。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">蛮族が強くて困っています</div>
+        <div class="faq-a">序盤の蛮族は強敵です。斥候で野営地を早めに発見し、投石兵や弓兵で遠距離攻撃するのが基本。蛮族の野営地は「蛮族レンズ」で確認できます。都市の近くに城壁がない間は防衛ユニットを常に置いておきましょう。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">「住宅が不足」と出た。どうすればいい？</div>
+        <div class="faq-a">住宅（Housing）が人口より少ないと都市の成長が遅くなります。建設者で「農場」を作ると住宅+0.5、下水道や水道橋などの建物でも増えます。また、水辺（川・湖・海）に隣接したタイルには自然の住宅ボーナスがあります。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">都市のどのタイルを「生産」すべきか迷う</div>
+        <div class="faq-a">序盤は「食料 > 生産力 > ゴールド > その他」の優先度が基本。人口が少ないうちは食料タイル（農場・草原）を優先し、人口が増えたら生産力タイル（鉱山・丘）を増やす。都市パネルの「市民管理」でタイルを手動選択できます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">他の文明が戦争を仕掛けてきた</div>
+        <div class="faq-a">まずは首都の守りを固めましょう。城壁があると都市への攻撃ダメージを大きく軽減できます。また、攻撃を受けている間に平和条約を結ぶことも選択肢のひとつです。外交画面から「和平」を申し出ることができます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">技術ツリーと社会制度ツリー、何が違う？</div>
+        <div class="faq-a">「技術ツリー（サイエンス）」は科学力を消費して研究し、新しいユニット・建物・資源採取法が解放されます。「社会制度ツリー（カルチャー）」は文化力を消費して研究し、政策スロットや外交能力が解放されます。どちらも毎ターン自動で研究が進みます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">「ゴールドがマイナスになった」「ユニットが消えた」</div>
+        <div class="faq-a">ゴールドがマイナスになると維持費を払えなくなり、ユニットが順番に解散（消滅）します。急いでユニットを削減するか、商業ハブ区画や交易路でゴールドを稼ぎましょう。政策スロットで「補助歩兵」などの維持費削減政策も活用できます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">都市国家って何？仲良くするメリットは？</div>
+        <div class="faq-a">都市国家は文明と独立したミニ勢力で、軍事力は強くありませんが独自のボーナスを持っています。使節（Envoy）を送ることで影響力を高め、宗主国になるとその都市国家のボーナスを受け取れます。例：「科学都市国家」の宗主国になると無料で科学者が来る、など。</div>
+      </div>
+    </div>
+
+    <div class="hex-row">
+      <div class="hex"></div><div class="hex big"></div><div class="hex"></div><div class="hex big"></div><div class="hex"></div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL TIP ===== -->
+  <div style="background:linear-gradient(135deg,rgba(200,168,75,0.1),rgba(200,168,75,0.03)); border:1px solid var(--gold-dark); border-radius:4px; padding:28px 32px; text-align:center; margin-top:40px;">
+    <div style="font-family:'Cinzel',serif; font-size:14px; color:var(--gold); letter-spacing:3px; margin-bottom:12px;">◆ FINAL ADVICE ◆</div>
+    <p style="font-family:'Noto Serif JP',serif; font-size:15px; color:var(--text-primary); line-height:2; margin-bottom:0;">
+      Civ6は<strong style="color:var(--gold-light)">「1ターンだけ…」</strong>と思いながら気づいたら深夜になっているゲームです。<br>
+      最初は負けても大丈夫。何度も遊ぶうちに自然と戦略が身についていきます。<br>
+      あなただけの偉大な文明を築き上げましょう！
+    </p>
+  </div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-title">CIVILIZATION VI — BEGINNER'S GUIDE</div>
+  <div class="footer-text">
+    本ガイドは Civilization VI の初心者向け非公式解説サイトです。<br>
+    Civilization VI は 2K Games / Firaxis Games の著作物です。
+  </div>
+  <div class="footer-links">
+    <a href="https://civilization.2k.com/ja-JP/civ-vi/" target="_blank">公式サイト</a>
+    <a href="https://civ6wiki.info/" target="_blank">Civ6 Wiki</a>
+    <a href="https://store.steampowered.com/app/289070/" target="_blank">Steam</a>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<a href="#" id="scrollTop">↑</a>
+
+<script>
+  const btn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+</script>
+
+</body>
+</html>
