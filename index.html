@@ -1017,6 +1017,8 @@
     <span class="nav-sep">◆</span>
     <a href="#dlc">DLC</a>
     <span class="nav-sep">◆</span>
+    <a href="#multi">マルチ</a>
+    <span class="nav-sep">◆</span>
     <a href="#faq">FAQ</a>
   </div>
 </nav>
@@ -1959,6 +1961,147 @@
       <span class="tip-icon">💡</span>
       <div class="tip-content">
         <strong>初心者へのおすすめ：</strong> まずはベースゲームで5〜10ゲームプレイして基本を掴みましょう。Steamのセール時には拡張パックがまとめた「アンソロジー版」が安価に入手できることが多いです。DLCを入れると内政の選択肢が大幅に増えて、より奥深い体験ができるようになります。
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== MULTIPLAYER ===== -->
+  <section id="multi">
+    <div class="section-header">
+      <span class="section-num">XI</span>
+      <span class="section-icon">🌐</span>
+      <h2 class="section-title">マルチプレイ入門</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <p>Civ6は<strong>最大12人</strong>でオンラインや同じPC内でプレイできます。友達と一緒に歴史を競い合う体験はソロとはまた違う面白さがあります。ただし<strong>ソロと異なるルールや注意点</strong>もあるため、まずはこのセクションで基本を把握しましょう。</p>
+
+    <div class="warn-box">
+      <span class="tip-icon">⚠️</span>
+      <div class="warn-content">
+        <strong>マルチプレイは中〜上級者向けです：</strong> まずソロで5〜10ゲームプレイしてゲームの流れを把握してから挑戦することを強くおすすめします。
+      </div>
+    </div>
+
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin:28px 0 16px; font-size:15px; letter-spacing:1px;">◆ 接続方法の種類</h3>
+
+    <div class="cards" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+      <div class="card">
+        <div class="card-icon">☁️</div>
+        <h3>Steamオンライン</h3>
+        <p>インターネット経由で世界中のプレイヤーと対戦。Steamのフレンドリストから招待する方法と、ロビーに参加する方法がある。<strong>初心者は「フレンドのみ」設定</strong>で身内と遊ぶのがおすすめ。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔗</div>
+        <h3>LAN（ローカル）</h3>
+        <p>同じ建物・ネットワーク内のPC同士で接続。通信遅延が少なくオフ会や部室でのプレイに最適。Steamを起動していれば追加設定なしで使える。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🪑</div>
+        <h3>ホットシート</h3>
+        <p><strong>1台のPCを複数人で交代して使う</strong>オフラインモード。インターネット不要。家族や近くにいる友達と一緒にプレイするのに向いている。</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin:28px 0 16px; font-size:15px; letter-spacing:1px;">◆ ターン方式の違い</h3>
+
+    <table class="compare-table">
+      <tr>
+        <th>方式</th>
+        <th>内容</th>
+        <th>向いている場面</th>
+      </tr>
+      <tr>
+        <td class="em">同時ターン<br><span style="font-size:11px; color:var(--text-dim);">Simultaneous</span></td>
+        <td>全プレイヤーが同時にユニットを動かす。全員が「ターン終了」を押すと次ターンへ進む</td>
+        <td>プレイ時間を短縮したい時。<strong>マルチのデフォルト設定</strong></td>
+      </tr>
+      <tr>
+        <td class="em">交互ターン<br><span style="font-size:11px; color:var(--text-dim);">Sequential</span></td>
+        <td>ソロと同じように1人ずつ順番にターンを進める</td>
+        <td>初心者が多い時・じっくり考えたい時。ゲームは長くなる</td>
+      </tr>
+      <tr>
+        <td class="em">動的ターン<br><span style="font-size:11px; color:var(--text-dim);">Dynamic</span></td>
+        <td>戦闘が発生した場合のみ交互ターンに切り替わる</td>
+        <td>スピードと公平性のバランスを取りたい時</td>
+      </tr>
+    </table>
+
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin:28px 0 16px; font-size:15px; letter-spacing:1px;">◆ マルチプレイ特有のポイント</h3>
+
+    <div class="cards" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+      <div class="card">
+        <div class="card-icon">⏱️</div>
+        <h3>ターンタイマー</h3>
+        <p>ゲーム設定でターンごとの制限時間を設定できる。<strong>60〜90秒</strong>が一般的。時間切れになると自動でターンが終了するため、行動を素早く決断する必要がある。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗣️</div>
+        <h3>ボイスチャット推奨</h3>
+        <p>外交・同盟・不戦条約など人間同士のやり取りが多くなる。DiscordなどのVCツールを使うとスムーズ。ゲーム内チャットのみでも遊べるが、交渉が面倒になりがち。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3>外交が活発になる</h3>
+        <p>AIと違い、人間は条件付きの同盟・裏切り・牽制など複雑な駆け引きをしてくる。序盤から隣国との関係構築が重要で、ソロよりも戦争が起きやすい。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💾</div>
+        <h3>セッションセーブで複数回に分割</h3>
+        <p>1ゲームは4〜10時間以上かかることも。ゲームをセーブして後日続きをプレイする「分割プレイ」が一般的。参加者全員のスケジュール調整が必要。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>離脱プレイヤーはAI代替</h3>
+        <p>接続が切れたり途中離脱したプレイヤーはAIに置き換えられてゲームを続行できる。ただし途中抜けは他のプレイヤーへの迷惑になるため、やむを得ない場合は事前に一言断ろう。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧩</div>
+        <h3>MODは全員同じものを</h3>
+        <p>MODを導入している場合、<strong>参加者全員が同じMODを有効にしていないと接続できない</strong>。最初のうちはMODなし（バニラ）でプレイするのが無難。</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin:28px 0 16px; font-size:15px; letter-spacing:1px;">◆ マルチプレイ序盤の戦略ポイント</h3>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">①</span>
+        <div class="step-content">
+          <h3>ソロより早い拡張を意識する</h3>
+          <p>人間プレイヤーは開拓者を惜しまず序盤から土地を取りに来る。ソロと同じペースで拡張していると土地を囲まれて詰まってしまう。<strong>第2都市は早めに</strong>建てよう。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">②</span>
+        <div class="step-content">
+          <h3>軍備を怠らない</h3>
+          <p>AIと違い人間は序盤から宣戦布告してくることがある。無防備な都市は格好の標的になるため、<strong>投石兵・弓兵を常に首都周辺に配置</strong>しておくこと。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">③</span>
+        <div class="step-content">
+          <h3>最強の敵より「第2位」を警戒する</h3>
+          <p>マルチでは強い文明がいると周囲が連合を組んで潰しにかかる。飛び出しすぎず、しかし遅れすぎない「2番手」の位置をキープすると最終盤で有利になりやすい。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">④</span>
+        <div class="step-content">
+          <h3>勝利条件をゲーム前に相談する</h3>
+          <p>全員が「科学勝利のみ」など同じ勝利条件を目指すと公平感が増す。または「制覇なし」など特定の勝利条件を無効化するルールを事前に決めておくのもおすすめ。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">🎮</span>
+      <div class="tip-content">
+        <strong>初めてマルチに挑戦するなら：</strong> 知り合いと2〜3人・交互ターン・ターンタイマーなし・小マップ・難易度「王子」の組み合わせが最もストレスなく楽しめます。慣れてきたら人数・スピード・難易度を上げていきましょう。
       </div>
     </div>
   </section>
